@@ -17,7 +17,10 @@ const packageContent = $("#packageContent");
 const vpnConfig = $("#vpnConfig");
 const copyButton = $("#copyButton");
 const copyAllButton = $("#copyAllButton");
+const copyAllButtonMobile = $("#copyAllButtonMobile");
 const closeModalButton = $("#closeModalButton");
+const themeToggles = [...document.querySelectorAll("[data-theme-toggle]")];
+const themeColorMeta = document.querySelector("#themeColorMeta");
 
 const expiryStatusText = $("#expiryStatusText");
 const expiryDateText = $("#expiryDateText");
@@ -27,6 +30,43 @@ const countdownMinutes = $("#countdownMinutes");
 const countdownSeconds = $("#countdownSeconds");
 const modalExpiryText = $("#modalExpiryText");
 const modalExpiryDate = $("#modalExpiryDate");
+
+
+const THEME_KEY = "vpn_center_theme";
+
+function getPreferredTheme() {
+  const saved = localStorage.getItem(THEME_KEY);
+  if (saved === "light" || saved === "dark") return saved;
+  return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+function applyTheme(theme) {
+  const isDark = theme === "dark";
+  document.body.classList.toggle("theme-dark", isDark);
+  document.body.classList.toggle("theme-light", !isDark);
+  document.documentElement.setAttribute("data-theme", theme);
+  if (themeColorMeta) themeColorMeta.setAttribute("content", isDark ? "#08111f" : "#f8fbff");
+
+  themeToggles.forEach(btn => {
+    const icon = btn.querySelector("i");
+    const text = btn.querySelector("span");
+    if (icon) icon.className = `bx ${isDark ? "bx-sun" : "bx-moon"}`;
+    if (text) text.textContent = isDark ? "Light mode" : "Dark mode";
+    btn.setAttribute("aria-pressed", String(isDark));
+    btn.setAttribute("title", isDark ? "เปลี่ยนเป็นโหมดสว่าง" : "เปลี่ยนเป็นโหมดเข้ม");
+  });
+}
+
+function initTheme() {
+  applyTheme(getPreferredTheme());
+  themeToggles.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const next = document.body.classList.contains("theme-dark") ? "light" : "dark";
+      localStorage.setItem(THEME_KEY, next);
+      applyTheme(next);
+    });
+  });
+}
 
 function esc(value) {
   return String(value ?? "")
@@ -134,6 +174,7 @@ function renderNetworks() {
         <small>เครือข่าย ${String(index + 1)}</small>
         <strong>${esc(n.name)}</strong>
         <span>${esc(n.subtitle)}</span>
+        <em class="network-expiry">หมดอายุ ${esc((db.meta?.expiryAt || "2027-01-06 22:56:32").replace("T"," ").replace("+07:00",""))}</em>
       </span>
       <span class="network-footer">
         <span>ดูรายละเอียด</span>
@@ -456,6 +497,15 @@ copyAllButton.addEventListener("click", () => {
   copyText(text, "คัดลอกทั้ง 3 เครือข่ายแล้ว");
 });
 
+if (copyAllButtonMobile) {
+  copyAllButtonMobile.addEventListener("click", () => {
+    const text = Object.values(db.networks)
+      .map(n => `${n.name}\n${n.config}`)
+      .join("\n\n");
+    copyText(text, "คัดลอกทั้ง 3 เครือข่ายแล้ว");
+  });
+}
+
 closeModalButton.addEventListener("click", closeNetwork);
 
 function initRevealAnimations() {
@@ -535,6 +585,7 @@ addEventListener("scroll", () => {
   $(".topbar").style.boxShadow = scrollY > 12 ? "0 10px 28px rgba(36,57,89,.07)" : "none";
 }, { passive: true });
 
+initTheme();
 renderSite();
 initParallax();
 
@@ -603,3 +654,4 @@ initPremiumButtonMotion();
 initModalSpotlight();
 
 setInterval(updateExpiryCountdown, 1000);
+
