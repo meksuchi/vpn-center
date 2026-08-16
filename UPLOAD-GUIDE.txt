@@ -1,0 +1,35 @@
+GITHUB PAGES - ONE PAGE VERSION
+=================================
+
+รุ่นนี้ไม่มีโฟลเดอร์ admin และไม่มี ../ path
+
+ไฟล์ที่ต้องอัปขึ้น GitHub:
+- index.html
+- styles.css
+- admin.css
+- app.js
+- admin.js
+- db.js
+- favicon.svg
+- 404.html
+- .nojekyll
+
+URL หน้าเว็บ:
+https://YOUR-USERNAME.github.io/vpn-center/
+
+URL หน้า Admin:
+https://YOUR-USERNAME.github.io/vpn-center/#admin
+
+วิธีแก้ repo เดิม:
+1. ลบไฟล์เก่าใน repo ให้หมดก่อน หรือสร้าง repo ใหม่
+2. Upload ไฟล์ทั้งหมดจาก ZIP นี้
+3. Commit changes
+4. Settings > Pages
+5. Source: Deploy from a branch
+6. Branch: main
+7. Folder: / (root)
+8. Save
+
+สำคัญ:
+หน้า Admin อยู่ใน index.html เดียวกับหน้าเว็บหลัก
+จึงไม่มีปัญหา styles.css / admin.css path อีก

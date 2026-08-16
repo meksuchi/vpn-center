@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="th">
+<head>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f8fbff">
+  <title>VPN Config Center</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/flowbite@4.0.2/dist/flowbite.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+
+
+<style>
+  [data-page][hidden]{display:none!important}
+  #adminPage{min-height:100vh}
+  #adminPage .admin-main{padding-top:42px}
+  body.route-admin{background:linear-gradient(180deg,#f8fbff,#f2f6fc)}
+</style>
+
+</head>
+<body>
+  <div id="publicPage" data-page>
+
+  <div class="ambient ambient-one" data-parallax="0.08"></div>
+  <div class="ambient ambient-two" data-parallax="0.05"></div>
+  <div class="ambient ambient-three" data-parallax="0.03"></div>
+  <div class="bg-grid"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-icon"><i class="bx bx-shield-quarter"></i></span>
+        <span>
+          <strong id="siteTitle">VPN CENTER</strong>
+          <small id="siteSubtitle">Network Config</small>
+        </span>
+      </a>
+
+      <div class="top-actions">
+        <span class="online-pill"><i></i> พร้อมใช้งาน</span>
+        <a href="#admin" class="admin-link">
+          <i class="bx bx-cog"></i>
+          <span>จัดการข้อมูล</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="hero">
+      <div class="hero-copy reveal">
+        <span class="eyebrow"><i class="bx bx-wifi"></i> รองรับ 3 เครือข่าย</span>
+        <h1>เลือกเครือข่าย<br><span>ที่ต้องการใช้งาน</span></h1>
+        <p>เลือก AIS, TRUE หรือ DTAC เพื่อดูรายละเอียด คัดลอกรหัสสมัคร และคัดลอก VPN Config ได้จากหน้าเดียว</p>
+
+        <div class="hero-features">
+          <span><i class="bx bx-mobile-alt"></i> ใช้งานง่ายบนมือถือ</span>
+          <span><i class="bx bx-copy"></i> คัดลอกได้ทันที</span>
+          <span><i class="bx bx-devices"></i> เลือกตามอุปกรณ์</span>
+        </div>
+      </div>
+
+      <div class="hero-summary reveal">
+        <div class="summary-head">
+          <div>
+            <small>สถานะโค้ด</small>
+            <strong id="expiryStatusText">ยังใช้งานได้</strong>
+          </div>
+          <span class="summary-check"><i class="bx bx-time-five"></i></span>
+        </div>
+
+        <div class="expiry-panel" aria-label="ระยะเวลาใช้งานคงเหลือ">
+          <div class="expiry-panel-head">
+            <span><i class="bx bx-calendar-event"></i> หมดอายุใน</span>
+            <time id="expiryDateText">6 ม.ค. 2027 เวลา 22:56:32</time>
+          </div>
+
+          <div class="countdown-grid">
+            <div class="countdown-unit">
+              <strong id="countdownDays">000</strong>
+              <small>วัน</small>
+            </div>
+            <div class="countdown-unit">
+              <strong id="countdownHours">00</strong>
+              <small>ชั่วโมง</small>
+            </div>
+            <div class="countdown-unit">
+              <strong id="countdownMinutes">00</strong>
+              <small>นาที</small>
+            </div>
+            <div class="countdown-unit">
+              <strong id="countdownSeconds">00</strong>
+              <small>วินาที</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="summary-list" id="summaryList"></div>
+      </div>
+    </section>
+
+    <section class="section-head reveal">
+      <div><small>เลือกเครือข่าย</small><h2>เครือข่าย</h2></div>
+      <span>แตะเพื่อดูรายละเอียด</span>
+    </section>
+
+    <section class="network-grid" id="networkGrid"></section>
+
+    <section class="copy-all-card reveal">
+      <div class="copy-all-icon"><i class="bx bx-copy-alt"></i></div>
+      <div class="copy-all-copy">
+        <small>คัดลอกด่วน</small>
+        <h3>คัดลอกทั้ง 3 เครือข่าย</h3>
+        <p>รวม AIS + TRUE + DTAC เป็นก้อนเดียว</p>
+      </div>
+      <div class="copy-all-tags"><span>AIS</span><span>TRUE</span><span>DTAC</span></div>
+      <button id="copyAllButton" class="copy-all-button" type="button">
+        <i class="bx bx-copy"></i> คัดลอกทั้งหมด
+      </button>
+    </section>
+
+    <section class="section-head reveal app-section-head">
+      <div><small>แอปสำหรับเชื่อมต่อ</small><h2>ใช้แอปอะไร?</h2></div>
+      <span>เลือกตามอุปกรณ์</span>
+    </section>
+
+    <section id="clientGroups" class="client-groups"></section>
+
+    <section class="info-grid">
+      <article class="info-card reveal">
+        <span class="info-icon blue"><i class="bx bx-info-circle"></i></span>
+        <div>
+          <h3>วิธีใช้งานทั่วไป</h3>
+          <p>คัดลอก VLESS จากเครือข่ายที่ต้องการ แล้วนำเข้าในไคลเอนต์ที่รองรับ VLESS บนอุปกรณ์ของคุณ</p>
+        </div>
+      </article>
+      <article class="info-card reveal">
+        <span class="info-icon amber"><i class="bx bx-error-circle"></i></span>
+        <div>
+          <h3>ตรวจสอบก่อนใช้งาน</h3>
+          <p>ตรวจสอบแพ็กเกจ ราคา และเงื่อนไขล่าสุดกับผู้ให้บริการเครือข่ายก่อนสมัครหรือใช้งาน</p>
+        </div>
+      </article>
+    </section>
+
+    <footer>VPN Config Center • ใช้งานง่ายบนทุกอุปกรณ์</footer>
+  </main>
+
+  <div id="networkModal" tabindex="-1" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle" class="hidden modal-root">
+    <div class="modal-wrap">
+      <div class="modal-scene-glow modal-scene-glow--one" aria-hidden="true"></div>
+      <div class="modal-scene-glow modal-scene-glow--two" aria-hidden="true"></div>
+      <div class="modal-panel">
+        <div class="modal-sheet-handle" aria-hidden="true"></div>
+        <div id="modalAccent" class="modal-accent"></div>
+
+        <div class="modal-header">
+          <div class="modal-brand">
+            <span id="modalBadge" class="modal-badge"><i id="modalNetworkIcon" class="bx bx-signal-5"></i></span>
+            <span>
+              <small>รายละเอียดเครือข่าย</small>
+              <strong id="modalTitle">AIS</strong>
+              <em id="modalSubtitle">AIS / AIS PLAY</em>
+            </span>
+          </div>
+          <button id="closeModalButton" class="modal-close" type="button" aria-label="ปิด">
+            <i class="bx bx-x"></i>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <div id="packageContent" class="package-stack"></div>
+
+          <section class="modal-expiry-card" aria-label="ระยะเวลาใช้งานคงเหลือ">
+            <span class="modal-expiry-icon"><i class="bx bx-time-five"></i></span>
+            <div class="modal-expiry-copy">
+              <small>ระยะเวลาใช้งานคงเหลือ</small>
+              <strong id="modalExpiryText">กำลังคำนวณ...</strong>
+              <span id="modalExpiryDate">หมดอายุ 6 ม.ค. 2027 เวลา 22:56:32</span>
+            </div>
+          </section>
+
+          <section class="config-card">
+            <div class="config-head">
+              <span><i class="bx bx-radio-circle-marked"></i> โค้ดเชื่อมต่อ VPN</span>
+              <b>พร้อมใช้งาน</b>
+            </div>
+            <textarea id="vpnConfig" readonly rows="5" spellcheck="false"></textarea>
+          </section>
+
+          <button id="copyButton" class="copy-button" type="button">
+            <i class="bx bx-copy"></i> คัดลอก VPN
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <div id="adminPage" data-page hidden>
+
+<header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#home">
+        <span class="brand-icon"><i class="bx bx-arrow-back"></i></span>
+        <span><strong>จัดการข้อมูลเว็บไซต์</strong><small>VPN Config Center</small></span>
+      </a>
+      <a href="#home" class="admin-link"><i class="bx bx-home-alt-2"></i><span>กลับหน้าเว็บ</span></a>
+    </div>
+  </header>
+
+  <main class="container admin-main">
+    <section id="loginView" class="login-card">
+      <span class="admin-hero-icon"><i class="bx bx-lock-alt"></i></span>
+      <small>เข้าสู่ระบบจัดการ</small>
+      <h1>เข้าสู่ระบบจัดการ</h1>
+      <p>กรอกรหัสผ่านเพื่อแก้ไขข้อมูลที่แสดงบนเว็บไซต์</p>
+      <form id="loginForm">
+        <label>รหัสผ่าน</label>
+        <div class="password-wrap">
+          <i class="bx bx-key"></i>
+          <input id="adminPassword" type="password" inputmode="numeric" autocomplete="current-password" placeholder="กรอกรหัสผ่าน">
+          <button id="togglePassword" type="button" aria-label="แสดง/ซ่อนรหัส"><i class="bx bx-show"></i></button>
+        </div>
+        <button class="admin-primary" type="submit"><i class="bx bx-log-in-circle"></i> เข้าสู่ระบบ</button>
+      </form>
+      <p class="security-note"><i class="bx bx-info-circle"></i> ข้อมูลที่แก้ไขจะถูกบันทึกไว้ในเบราว์เซอร์ของอุปกรณ์นี้</p>
+    </section>
+
+    <section id="adminView" class="hidden">
+      <div class="admin-page-head">
+        <div><small>ตั้งค่าเว็บไซต์</small><h1>จัดการข้อมูลหน้าเว็บ</h1><p>แก้ไขข้อมูลที่ต้องการ แล้วกดบันทึกการเปลี่ยนแปลง</p></div>
+        <div class="admin-toolbar">
+          <button id="exportBtn" class="tool-btn"><i class="bx bx-export"></i> สำรองข้อมูล</button>
+          <label class="tool-btn"><i class="bx bx-import"></i> นำเข้าข้อมูล<input id="importFile" type="file" accept=".json,application/json" hidden></label>
+          <button id="resetBtn" class="tool-btn danger"><i class="bx bx-reset"></i> คืนค่าเริ่มต้น</button>
+          <button id="logoutBtn" class="tool-btn"><i class="bx bx-log-out"></i> ออกจากระบบ</button>
+        </div>
+      </div>
+
+      <form id="adminForm">
+        <section class="admin-panel">
+          <div class="admin-panel-head"><span><i class="bx bx-window-alt"></i></span><div><h2>ข้อมูลเว็บไซต์</h2><p>ข้อความส่วนหัวของหน้าเว็บ</p></div></div>
+          <div class="form-grid two">
+            <label>ชื่อเว็บไซต์<input data-path="meta.siteTitle" type="text"></label>
+            <label>คำอธิบาย<input data-path="meta.siteSubtitle" type="text"></label>
+            <label style="grid-column:1/-1">วันและเวลาหมดอายุของโค้ด
+              <input data-path="meta.expiryAt" type="text" placeholder="2027-01-06T22:56:32+07:00">
+            </label>
+          </div>
+        </section>
+
+        <div id="networkEditors"></div>
+
+        <section class="admin-panel">
+          <div class="admin-panel-head"><span><i class="bx bx-devices"></i></span><div><h2>แอปสำหรับเชื่อมต่อ</h2><p>แก้ชื่อ คำอธิบาย และลิงก์ดาวน์โหลด</p></div></div>
+          <div id="clientEditors" class="editor-list"></div>
+        </section>
+
+        <div class="save-bar">
+          <span><i class="bx bx-save"></i> บันทึกข้อมูลบนอุปกรณ์นี้</span>
+          <button class="admin-primary save-main" type="submit"><i class="bx bx-save"></i> บันทึกการเปลี่ยนแปลง</button>
+        </div>
+      </form>
+    </section>
+  </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.2/dist/flowbite.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js"></script>
+  <script src="db.js"></script>
+  <script src="app.js"></script>
+  <script src="admin.js"></script>
+  
+<script>
+(function () {
+  const publicPage = document.getElementById("publicPage");
+  const adminPage = document.getElementById("adminPage");
+
+  function route() {
+    const isAdmin = location.hash === "#admin";
+
+    publicPage.hidden = isAdmin;
+    adminPage.hidden = !isAdmin;
+    document.body.classList.toggle("route-admin", isAdmin);
+    document.title = isAdmin ? "VPN Center Admin" : "VPN Config Center";
+
+    if (isAdmin) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+  }
+
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+
+</body>
+</html>
